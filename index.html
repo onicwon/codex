@@ -418,7 +418,7 @@
                   <div class="fill-bar bg-gradient-to-r from-rose-500 to-amber-400 text-[#FF4D6D]" style="--target-fill: 85%;"></div>
                 </div>
               </div>
-              <div class="tilt-card fill-trigger p-4 flex flex-col justify-between gap-2.5 filled" style="--mouse-x: 58.5625px; --mouse-y: 73px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+              <div class="tilt-card fill-trigger p-4 flex flex-col justify-between gap-2.5" style="--mouse-x: 58.5625px; --mouse-y: 73px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="font-mono text-xs text-emerald-400">03 / ACTION</span>
@@ -1222,7 +1222,6 @@
         prevBtn.disabled = currentSlide === 0;
         nextBtn.disabled = currentSlide === slides.length - 1;
         counterEl.textContent = `0${currentSlide + 1} / 0${slides.length}`;
-
         // 슬라이드 진입 시 해당 슬라이드 내 Chart.js 리사이즈 및 애니메이션 갱신
         if (currentSlide === 1) {
           if (aiTrendChart) { aiTrendChart.resize(); aiTrendChart.update(); }
