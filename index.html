@@ -396,7 +396,7 @@
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="font-mono text-xs text-[#00F0FF]">01 / GLOBAL</span>
-                    <span class="count-num font-mono text-sm font-black text-[#00F0FF]" data-target="1650" data-prefix="+" data-suffix="%">약17배 증가</span>
+                    <span class="count-num font-mono text-sm font-black text-[#00F0FF]" data-target="17" data-prefix="약" data-suffix="배">약17배 증가</span>
                   </div>
                   <div class="text-sm font-bold text-white">전세계 해킹 위협 &amp; AI 급증</div>
                   <p class="text-xs text-slate-400 mt-1">주요 APT·랜섬웨어 거점 및 AI 공격 통계</p>
@@ -638,7 +638,7 @@
                   <p class="text-xs text-slate-400">연간 AI 기반 공격 탐지 건수(만 건) 및 전체 해킹 내 AI 자동화 비중(%)</p>
                 </div>
                 <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/15 px-2.5 py-1 rounded shrink-0">
-                  <span class="count-num" data-target="1650" data-prefix="+" data-suffix="%">약 17배</span> 급증
+                  <span class="count-num" data-target="17" data-prefix="약 " data-suffix="배">약 17배</span> 급증
                 </span>
               </div>
               <div class="relative w-full h-[185px] sm:h-[200px]">
@@ -767,7 +767,7 @@
             <div class="pt-3 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between text-xs font-mono text-[#FF4D6D]">
                 <span>전년 대비 사칭 피해 증가율</span>
-                <span class="count-num font-bold" data-target="310" data-prefix="+" data-suffix="%">+310%</span>
+                <span class="count-num font-bold" data-target="4.1" data-prefix="+ " data-suffix="배" data-decimals="1">+4.1배</span>
               </div>
               <div class="fill-track">
                 <div class="fill-bar bg-gradient-to-r from-rose-500 to-amber-400 text-[#FF4D6D]" style="--target-fill: 91%;"></div>
@@ -842,7 +842,7 @@
             <div class="pt-3 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between text-xs font-mono text-[#00F0FF]">
                 <span>모바일 큐싱(QR 피싱) 탐지 증가율</span>
-                <span class="count-num font-bold" data-target="215" data-prefix="+" data-suffix="%">+215%</span>
+                <span class="count-num font-bold" data-target="3.15" data-prefix="+ " data-suffix="배" data-decimals="2">+3.15배</span>
               </div>
               <div class="fill-track">
                 <div class="fill-bar bg-gradient-to-r from-cyan-400 to-indigo-400 text-[#00F0FF]" style="--target-fill: 84%;"></div>
@@ -1656,6 +1656,7 @@
       function animateNumberElement(el, targetVal) {
         const prefix = el.dataset.prefix || '';
         const suffix = el.dataset.suffix || '';
+        const decimals = Number(el.dataset.decimals || 0);
         const duration = 700;
         const startTime = performance.now();
         const previousFrame = numberAnimationFrames.get(el);
@@ -1664,8 +1665,10 @@
         function step(now) {
           const progress = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - progress, 4);
-          const current = Math.round(targetVal * eased);
-          el.textContent = `${prefix}${current.toLocaleString()}${suffix}`;
+          const current = decimals > 0
+            ? (targetVal * eased).toFixed(decimals)
+            : Math.round(targetVal * eased).toLocaleString();
+          el.textContent = `${prefix}${current}${suffix}`;
           if (progress < 1) numberAnimationFrames.set(el, requestAnimationFrame(step));
           else numberAnimationFrames.delete(el);
         }
