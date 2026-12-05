@@ -1625,7 +1625,7 @@
         securityRadarChart.update();
         const shieldProgressBar = document.getElementById('shield-progress-bar');
         if (shieldProgressBar) {
-          shieldProgressBar.style.setProperty('--target-fill', `${avgScore}%`);
+          shieldProgressBar.style.setProperty('--target-fill', '100%');
           if (securityDashboardInitialized) {
             shieldProgressBar.style.setProperty('--current-fill', `${avgScore}%`);
           }
