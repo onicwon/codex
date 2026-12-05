@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0166)file:///C:/Temp/2026%20%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90%20%ED%95%99%EC%88%A0%EC%A0%9C%20%E2%80%94%20Code.X%20%EB%B3%B4%EC%95%88%20%EC%BA%A0%ED%8E%98%EC%9D%B8.html -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1652,25 +1651,34 @@
       /* ------------------------------------------------------------------------
          8. 숫자 & 그래프 마우스 호버 자동 채우기 효과 (Hover-to-Fill)
          ------------------------------------------------------------------------ */
+      const numberAnimationFrames = new WeakMap();
+
       function animateNumberElement(el, targetVal) {
         const prefix = el.dataset.prefix || '';
         const suffix = el.dataset.suffix || '';
         const duration = 700;
         const startTime = performance.now();
+        const previousFrame = numberAnimationFrames.get(el);
+        if (previousFrame) cancelAnimationFrame(previousFrame);
 
         function step(now) {
           const progress = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - progress, 4);
           const current = Math.round(targetVal * eased);
           el.textContent = `${prefix}${current.toLocaleString()}${suffix}`;
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          }
+          if (progress < 1) numberAnimationFrames.set(el, requestAnimationFrame(step));
+          else numberAnimationFrames.delete(el);
         }
-        requestAnimationFrame(step);
+        numberAnimationFrames.set(el, requestAnimationFrame(step));
       }
 
       document.querySelectorAll('.fill-trigger').forEach((trigger) => {
+        trigger.dataset.initialFilled = trigger.classList.contains('filled') ? 'true' : 'false';
+
+        trigger.querySelectorAll('.count-num').forEach((numEl) => {
+          numEl.dataset.initialText = numEl.textContent;
+        });
+
         trigger.addEventListener('mouseenter', () => {
           trigger.classList.add('filled');
           trigger.querySelectorAll('.count-num').forEach((numEl) => {
@@ -1678,24 +1686,47 @@
             animateNumberElement(numEl, target);
           });
         });
+
+        trigger.addEventListener('mouseleave', () => {
+          if (trigger.dataset.initialFilled === 'true') trigger.classList.add('filled');
+          else trigger.classList.remove('filled');
+
+          trigger.querySelectorAll('.count-num').forEach((numEl) => {
+            const frame = numberAnimationFrames.get(numEl);
+            if (frame) cancelAnimationFrame(frame);
+            numberAnimationFrames.delete(numEl);
+            numEl.textContent = numEl.dataset.initialText || '0';
+          });
+        });
       });
 
       // 방패 카드 호버 시 방어율(0% -> 현재 방어율) 자동 채우기
       const shieldCardTrigger = document.getElementById('shield-card-trigger');
       if (shieldCardTrigger) {
+        const svgScoreEl = document.getElementById('shield-score-svg');
+        let shieldRunId = 0;
+
         shieldCardTrigger.addEventListener('mouseenter', () => {
-          const svgScoreEl = document.getElementById('shield-score-svg');
           if (!svgScoreEl) return;
+          const runId = ++shieldRunId;
           const targetPct = parseInt(svgScoreEl.textContent, 10) || 0;
+          svgScoreEl.dataset.initialText = svgScoreEl.textContent;
           const startTime = performance.now();
           const duration = 680;
           function tick(now) {
+            if (runId !== shieldRunId) return;
             const p = Math.min(1, (now - startTime) / duration);
             const eased = 1 - Math.pow(1 - p, 4);
             svgScoreEl.textContent = `${Math.round(targetPct * eased)}%`;
             if (p < 1) requestAnimationFrame(tick);
           }
           requestAnimationFrame(tick);
+        });
+
+        shieldCardTrigger.addEventListener('mouseleave', () => {
+          if (!svgScoreEl) return;
+          ++shieldRunId;
+          svgScoreEl.textContent = svgScoreEl.dataset.initialText || '0%';
         });
       }
 
@@ -1704,8 +1735,10 @@
         const cardEl = document.getElementById(cardId);
         if (!cardEl) return;
         let lastRun = 0;
+        let hoverRunId = 0;
 
         cardEl.addEventListener('mouseenter', () => {
+          const runId = ++hoverRunId;
           const now = Date.now();
           if (now - lastRun < 950) return;
           lastRun = now;
@@ -1720,11 +1753,22 @@
           chart.update('none');
 
           requestAnimationFrame(() => {
+            if (runId !== hoverRunId) return;
             chart.data.datasets.forEach((ds, idx) => {
               ds.data = [...currentData[idx]];
             });
             chart.update();
           });
+        });
+
+        cardEl.addEventListener('mouseleave', () => {
+          ++hoverRunId;
+          const chart = getChart();
+          if (!chart) return;
+          chart.data.datasets.forEach((ds, idx) => {
+            ds.data = [...zeroDataList[idx]];
+          });
+          chart.update();
         });
       }
 
@@ -1746,7 +1790,13 @@
         'security-radar-card',
         () => securityRadarChart,
         [[0, 0, 0, 0, 0]],
-        () => [[...securityRadarChart.data.datasets[0].data]]
+        () => [[
+          ruleState[0] ? 97 : 34,
+          ruleState[1] ? 95 : 32,
+          ruleState[2] ? 94 : 36,
+          ruleState[2] ? 93 : 38,
+          ruleState[3] ? 96 : 35
+        ]]
       );
 
       // 주요 카드와 항목에 포인터 또는 키보드 포커스를 두면 세부 설명을 표시
@@ -1788,6 +1838,7 @@
         if (target && detailTarget !== target) return;
         detailTarget = null;
         detailTooltip.classList.remove('visible');
+        detailTooltip.textContent = '';
       }
       hoverDetails.forEach(([selector, detail]) => {
         document.querySelectorAll(selector).forEach((target) => {
