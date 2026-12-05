@@ -290,7 +290,7 @@
     }
 
     .fill-bar {
-      width: 18%;
+      width: var(--current-fill, 18%);
       height: 100%;
       border-radius: 9999px;
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -428,7 +428,7 @@
                   <p class="text-xs text-slate-400 mt-1">Code.X 4중 방패 &amp; 보안 방어력 진단</p>
                 </div>
                 <div class="fill-track">
-                  <div class="fill-bar bg-gradient-to-r from-emerald-400 to-cyan-400 text-emerald-400" style="--target-fill: 100%;"></div>
+                  <div id="shield-progress-bar" class="fill-bar bg-gradient-to-r from-emerald-400 to-cyan-400 text-emerald-400"></div>
                 </div>
               </div>
             </div>
@@ -1602,6 +1602,11 @@
         const avgScore = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
         securityRadarChart.data.datasets[0].data = scores;
         securityRadarChart.update();
+        const shieldProgressBar = document.getElementById('shield-progress-bar');
+        if (shieldProgressBar) {
+          shieldProgressBar.style.setProperty('--current-fill', `${avgScore}%`);
+          shieldProgressBar.style.setProperty('--target-fill', `${avgScore}%`);
+        }
 
         // 4) 방패 중앙 퍼센트 및 등급 안내 텍스트 업데이트
         const svgScoreEl = document.getElementById('shield-score-svg');
