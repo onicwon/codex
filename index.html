@@ -1223,6 +1223,9 @@
       function goToSlide(index) {
         if (index < 0 || index >= slides.length) return;
         currentSlide = index;
+        if (currentSlide === 0) {
+          document.getElementById('shield-progress-bar')?.style.setProperty('--current-fill', '0%');
+        }
 
         slides.forEach((slide, idx) => {
           slide.classList.toggle('active', idx === currentSlide);
@@ -1714,6 +1717,7 @@
 
         trigger.addEventListener('mouseleave', () => {
           trigger.classList.remove('filled');
+          trigger.querySelector('#shield-progress-bar')?.style.setProperty('--current-fill', '0%');
 
           trigger.querySelectorAll('.count-num').forEach((numEl) => {
             const frame = numberAnimationFrames.get(numEl);
