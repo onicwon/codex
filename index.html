@@ -1734,17 +1734,16 @@
       function attachChartHoverFill(cardId, getChart, zeroDataList, realDataList) {
         const cardEl = document.getElementById(cardId);
         if (!cardEl) return;
-        let lastRun = 0;
         let hoverRunId = 0;
+        let initialData = null;
 
         cardEl.addEventListener('mouseenter', () => {
           const runId = ++hoverRunId;
-          const now = Date.now();
-          if (now - lastRun < 950) return;
-          lastRun = now;
 
           const chart = getChart();
           if (!chart) return;
+
+          initialData = chart.data.datasets.map((ds) => [...ds.data]);
 
           const currentData = realDataList();
           chart.data.datasets.forEach((ds, idx) => {
@@ -1766,7 +1765,7 @@
           const chart = getChart();
           if (!chart) return;
           chart.data.datasets.forEach((ds, idx) => {
-            ds.data = [...zeroDataList[idx]];
+            ds.data = initialData ? [...initialData[idx]] : [...zeroDataList[idx]];
           });
           chart.update();
         });
