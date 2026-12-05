@@ -290,7 +290,7 @@
     }
 
     .fill-bar {
-      width: var(--current-fill, 18%);
+      width: var(--current-fill, 0%);
       height: 100%;
       border-radius: 9999px;
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -612,7 +612,7 @@
             </div>
 
             <!-- 선택된 해킹단체 상세 브리핑 박스 -->
-            <div id="threat-detail-box" class="fill-trigger bg-slate-900/90 border border-rose-500/35 rounded-xl p-4 transition-all space-y-2.5 filled">
+            <div id="threat-detail-box" class="fill-trigger bg-slate-900/90 border border-rose-500/35 rounded-xl p-4 transition-all space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span id="threat-badge" class="px-2.5 py-0.5 rounded text-xs font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">동아시아 국가배후 APT 그룹</span>
@@ -631,7 +631,7 @@
           <div class="reveal-item lg:col-span-5 flex flex-col gap-4 justify-between" style="--reveal-delay: 0.22s;">
             
             <!-- 차트 1: 2022~2026 AI 악용 해킹 공격 급증 추이 (복합 Bar + Line 차트) -->
-            <div id="ai-trend-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between filled" style="--mouse-x: 274.01171875px; --mouse-y: 222.0102996826172px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="그래프는 AI가 악용된 공격 탐지 건수와 전체 공격 중 자동화 비중의 증가 추이를 함께 보여줍니다. 미래 수치는 추정치이므로 실제 통계와 구분해 보세요." aria-describedby="hover-detail-tooltip" tabindex="0">
+            <div id="ai-trend-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between" style="--mouse-x: 274.01171875px; --mouse-y: 222.0102996826172px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="그래프는 AI가 악용된 공격 탐지 건수와 전체 공격 중 자동화 비중의 증가 추이를 함께 보여줍니다. 미래 수치는 추정치이므로 실제 통계와 구분해 보세요." aria-describedby="hover-detail-tooltip" tabindex="0">
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-white">AI 악용 사이버 공격 급증 추이 (2022–2026)</h3>
@@ -647,7 +647,7 @@
             </div>
 
             <!-- 차트 2: 2026 AI 기반 해킹 공격 유형별 비중 (도넛 차트) -->
-            <div id="ai-doughnut-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between filled" style="--mouse-x: 475.0137939453125px; --mouse-y: 46.773468017578125px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="도넛 차트는 맞춤형 피싱·스미싱, 딥페이크 사칭, 악성코드·취약점 탐색, 계정 탈취의 유형별 비중을 비교합니다." aria-describedby="hover-detail-tooltip" tabindex="0">
+            <div id="ai-doughnut-card" class="tilt-card fill-trigger p-4 sm:p-5 flex-1 flex flex-col justify-between" style="--mouse-x: 475.0137939453125px; --mouse-y: 46.77346801757812px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="도넛 차트는 맞춤형 피싱·스미싱, 딥페이크 사칭, 악성코드·취약점 탐색, 계정 탈취의 유형별 비중을 비교합니다." aria-describedby="hover-detail-tooltip" tabindex="0">
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-white">2026 AI 기반 해킹 공격 유형별 비중</h3>
@@ -759,7 +759,7 @@
         <div class="reveal-item grid grid-cols-1 md:grid-cols-3 gap-5" style="--reveal-delay: 0.22s;">
           
           <!-- 사례 카드 1 -->
-          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer filled" data-case="1" style="--mouse-x: 328.882568359375px; --mouse-y: 162.32778930664062px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="AI 음성이나 영상으로 지인을 사칭해 급히 송금을 요구하는 상황을 가정합니다. 통화를 끊고 저장된 연락처로 다시 전화해 본인 여부를 확인하세요." aria-describedby="hover-detail-tooltip" tabindex="0">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="1" style="--mouse-x: 328.882568359375px; --mouse-y: 162.32778930664062px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="AI 음성이나 영상으로 지인을 사칭해 급히 송금을 요구하는 상황을 가정합니다. 통화를 끊고 저장된 연락처로 다시 전화해 본인 여부를 확인하세요." aria-describedby="hover-detail-tooltip" tabindex="0">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-rose-500/15 text-[#FF4D6D] border border-rose-500/35">
@@ -797,7 +797,7 @@
           </article>
 
           <!-- 사례 카드 2 -->
-          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer filled" data-case="2" style="--mouse-x: 101.8916015625px; --mouse-y: 235.86917114257812px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="과제 파일이나 프로그램을 가장한 첨부파일로 악성코드 설치를 유도하는 사례입니다. 확장자와 출처를 확인하고, 비공식 실행 파일은 열지 마세요." aria-describedby="hover-detail-tooltip" tabindex="0">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="2" style="--mouse-x: 101.8916015625px; --mouse-y: 235.86917114257812px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="과제 파일이나 프로그램을 가장한 첨부파일로 악성코드 설치를 유도하는 사례입니다. 확장자와 출처를 확인하고, 비공식 실행 파일은 열지 마세요." aria-describedby="hover-detail-tooltip" tabindex="0">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">
@@ -834,7 +834,7 @@
           </article>
 
           <!-- 사례 카드 3 -->
-          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer filled" data-case="3" style="--mouse-x: 52.513916015625px; --mouse-y: 242.7901611328125px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="가짜 QR 주소, 공용 Wi-Fi, 탈취된 로그인 세션이 이어지는 복합 공격 사례입니다. 도메인을 확인하고 의심되면 즉시 로그아웃한 뒤 비밀번호를 바꾸세요." aria-describedby="hover-detail-tooltip" tabindex="0">
+          <article class="case-card tilt-card fill-trigger p-5 sm:p-6 flex flex-col justify-between cursor-pointer" data-case="3" style="--mouse-x: 52.513916015625px; --mouse-y: 242.7901611328125px; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);" data-hover-detail="가짜 QR 주소, 공용 Wi-Fi, 탈취된 로그인 세션이 이어지는 복합 공격 사례입니다. 도메인을 확인하고 의심되면 즉시 로그아웃한 뒤 비밀번호를 바꾸세요." aria-describedby="hover-detail-tooltip" tabindex="0">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-cyan-400/15 text-[#00F0FF] border border-cyan-400/35">
@@ -1527,6 +1527,7 @@
          ------------------------------------------------------------------------ */
       const ruleState = [true, false, false, false];
       const ruleCards = document.querySelectorAll('.checklist-card');
+      let securityDashboardInitialized = false;
 
       // Chart.js 레이더 차트 초기화
       const radarCtx = document.getElementById('securityRadarChart').getContext('2d');
@@ -1621,8 +1622,10 @@
         securityRadarChart.update();
         const shieldProgressBar = document.getElementById('shield-progress-bar');
         if (shieldProgressBar) {
-          shieldProgressBar.style.setProperty('--current-fill', `${avgScore}%`);
           shieldProgressBar.style.setProperty('--target-fill', `${avgScore}%`);
+          if (securityDashboardInitialized) {
+            shieldProgressBar.style.setProperty('--current-fill', `${avgScore}%`);
+          }
         }
 
         // 4) 방패 중앙 퍼센트 및 등급 안내 텍스트 업데이트
@@ -1697,8 +1700,6 @@
       }
 
       document.querySelectorAll('.fill-trigger').forEach((trigger) => {
-        trigger.dataset.initialFilled = trigger.classList.contains('filled') ? 'true' : 'false';
-
         trigger.querySelectorAll('.count-num').forEach((numEl) => {
           numEl.dataset.initialText = numEl.textContent;
         });
@@ -1712,8 +1713,7 @@
         });
 
         trigger.addEventListener('mouseleave', () => {
-          if (trigger.dataset.initialFilled === 'true') trigger.classList.add('filled');
-          else trigger.classList.remove('filled');
+          trigger.classList.remove('filled');
 
           trigger.querySelectorAll('.count-num').forEach((numEl) => {
             const frame = numberAnimationFrames.get(numEl);
@@ -1879,6 +1879,7 @@
 
       // 초기 상태 렌더링
       updateSecurityDashboard();
+      securityDashboardInitialized = true;
       goToSlide(0);
     });
   </script>
